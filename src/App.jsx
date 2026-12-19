@@ -4,6 +4,7 @@ import { storageAdapter } from './storageAdapter';
 
 const KIDS = ['Ryan', 'Emma'];
 const TEST_KID = 'Test';
+const APPROVAL_KIDS = [...KIDS, TEST_KID];
 const ACCENTS = {
   Ryan: { c: '#3FA796', bg: 'rgba(63,167,150,0.14)', ring: 'rgba(63,167,150,0.45)' },
   Emma: { c: '#E85D75', bg: 'rgba(232,93,117,0.14)', ring: 'rgba(232,93,117,0.45)' },
@@ -1555,7 +1556,7 @@ function ParentPanel({ data, setData, onOpenTest }) {
 
   const pendingRequests = data.taskRequests.filter((r) => r.status === 'pending');
 
-  const pendingClaims = KIDS.flatMap((kid) =>
+  const pendingClaims = APPROVAL_KIDS.flatMap((kid) =>
     (data.buckets[kid] || []).filter((b) => b.claimPending).map((b) => ({ kid, bucket: b }))
   );
 
@@ -3012,7 +3013,7 @@ function CoinBank() {
         {tabs.map((t) => {
           const pendingCount =
             data.taskRequests.filter((r) => r.status === 'pending').length +
-            KIDS.reduce((sum, k) => sum + (data.buckets[k] || []).filter((b) => b.claimPending).length, 0) +
+            APPROVAL_KIDS.reduce((sum, k) => sum + (data.buckets[k] || []).filter((b) => b.claimPending).length, 0) +
             data.debtRequests.filter((r) => r.status === 'pending').length;
           const incomingCount = t !== 'Parent'
             ? data.transfers.filter((tr) => tr.to === t && tr.status === 'pending').length
